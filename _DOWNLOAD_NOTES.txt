@@ -1,0 +1,3 @@
+Downloaded 2026-12-07 from Drive folder DS-Starter (1UyfnG87MTP92p8qmuB1i1IeMpYlPHt3u).
+Hybrid tree: official DS-Starter kit structure as base; overlaid Cindy Drive files for tokens.css, Button/Card/Badge/Breadcrumb/Checkbox/Accordion, my-website/figma exports, my-docs inbox+specs, package/lock/setup, App/main/assets, ds/figma config.
+Skipped: node_modules; full .git/objects (Drive refs/heads was empty; partial .git HEAD/config/description/index kept).
