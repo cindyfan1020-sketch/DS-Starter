@@ -2,7 +2,6 @@ import { useState, Fragment } from "react";
 import airbnbLogo from "../../../my-assets/images/airbnb-logo.png";
 import searchBtnIcon from "../../../my-assets/images/header-search-btn.svg";
 import menuIcon from "../../../my-assets/images/header-menu.svg";
-import avatarIcon from "../../../my-assets/images/header-avatar.svg";
 
 /* ── MainNavigation — Figma Top Bar (239:2831), 1440×81 ── */
 
@@ -234,30 +233,18 @@ export function MainNavigation({
               style={{ width: 14, height: "auto" }}
             />
 
-            <span style={{ position: "relative", width: 30, height: 30, display: "inline-block" }}>
-              <img
-                src={avatarIcon}
-                alt=""
-                aria-hidden
-                style={{
-                  width: 30,
-                  height: 30,
-                  borderRadius: "50%",
-                }}
-              />
-              <span
-                style={{
-                  position: "absolute",
-                  top: -2,
-                  right: -2,
-                  width: 10,
-                  height: 10,
-                  borderRadius: "50%",
-                  background: "var(--color-primary)",
-                  border: "2px solid var(--color-bg)",
-                  display: "inline-block",
-                }}
-              />
+            <span style={{ position: "relative", width: 34, height: 36, display: "inline-block" }}>
+              <svg width="34" height="36" viewBox="0 0 34 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden style={{ display: "block" }}>
+                <circle cx="17" cy="19" r="15" fill="#717171" />
+                <circle cx="28" cy="6" r="5.5" fill="#FF385C" stroke="white" />
+                <mask id="mask0_630_2409" style={{ maskType: "alpha" }} maskUnits="userSpaceOnUse" x="4" y="6" width="26" height="26">
+                  <circle cx="17" cy="19" r="12.1875" fill="#737373" />
+                </mask>
+                <g mask="url(#mask0_630_2409)">
+                  <circle cx="17" cy="17.125" r="6.5625" fill="white" />
+                  <circle cx="17" cy="33.0625" r="11.25" fill="white" />
+                </g>
+              </svg>
             </span>
           </button>
         </div>

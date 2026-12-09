@@ -1,65 +1,345 @@
-.page-BookingConfirmation {
+/* ===== PAGE WRAPPER ===== */
+.page-booking {
   display: flex;
   flex-direction: column;
-  width: calc(var(--spacing) * 360);
-  max-width: calc(var(--spacing) * 360);
-  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #222;
+  background: #fff;
 }
-.page-BookingConfirmation__header {
+
+/* ===== 1. HEADER ===== */
+/* MainNavigation renders its own styles */
+
+/* ===== 2. OUTER CONTAINER — Figma Dev Mode: max-width 1120px, centered ===== */
+.booking-container {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 48px 24px;
+  box-sizing: border-box;
+}
+
+/* ===== TWO-COLUMN FLEX LAYOUT — 48px gap ===== */
+.booking-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+/* Left Column: Reservation card — exact 477×509 */
+.booking-left {
+  width: 477px;
+  min-height: 509px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.booking-left .ds-card--reservation-confirmation {
+  width: 100%;
+  min-height: 509px;
+  border: 1px solid #DDDDDD;
+  border-radius: 12px;
+  padding: 24px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+/* Rating line: ensure it fits within 477px card */
+.booking-left .ds-card__confirmation-rating {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 20);
-  gap: calc(var(--spacing) * 6);
-  min-height: calc(var(--spacing) * 20);
-}
-.page-BookingConfirmation__confirmation-body {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: calc(var(--spacing) * 12);
-  padding: calc(var(--spacing) * 10) calc(var(--spacing) * 20) calc(var(--spacing) * 14);
-  width: calc(var(--spacing) * 320);
-  align-items: start;
-}
-.page-BookingConfirmation__confirm-thumb {
-  width: calc(var(--spacing) * 40);
-  height: calc(var(--spacing) * 32);
+  gap: 4px;
+  flex-wrap: nowrap;
   overflow: hidden;
 }
-.page-BookingConfirmation__confirm-aircover-mark {
-  width: calc(var(--spacing) * 20);
-  height: calc(var(--spacing) * 4);
+
+/* AirCover line: single horizontal row */
+.booking-left .ds-card__aircover {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 }
-.page-BookingConfirmation__inspiration-head {
+
+/* Right Column: AirCover + links — fills remaining width */
+.booking-right {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: calc(var(--spacing) * 4);
-  padding: calc(var(--spacing) * 12) calc(var(--spacing) * 12) calc(var(--spacing) * 4);
-  width: calc(var(--spacing) * 360);
 }
-.page-BookingConfirmation__inspiration-destinations {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
-  gap: calc(var(--spacing) * 4);
-  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 12) calc(var(--spacing) * 10);
-  width: calc(var(--spacing) * 360);
+
+/* Signed Accordion component — no borders, Inter font */
+.booking-right .ds-accordion {
+  border-top: none;
+  border-bottom: none;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
 }
-.page-BookingConfirmation__site-footer {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: calc(var(--spacing) * 6);
-  padding: calc(var(--spacing) * 12) calc(var(--spacing) * 12) calc(var(--spacing) * 6);
-  width: calc(var(--spacing) * 360);
+
+.booking-right .ds-accordion__item {
+  border-bottom: none;
 }
-.page-BookingConfirmation__footer-bar {
+
+/* Hide the Accordion's internal divider (extra line after content) */
+.booking-right .ds-accordion__divider {
+  display: none;
+}
+
+.booking-right .ds-accordion__trigger {
   display: flex;
   justify-content: space-between;
-  padding: calc(var(--spacing) * 6) calc(var(--spacing) * 12) calc(var(--spacing) * 10);
-  width: calc(var(--spacing) * 360);
+  align-items: center;
+  font-size: 22px;
+  font-weight: 400;
+  color: #222222;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  padding: 0;
 }
-.page-BookingConfirmation__booking-logo-img {
-  width: calc(var(--spacing) * 25);
-  height: calc(var(--spacing) * 8);
-  overflow: hidden;
+
+.booking-right .ds-accordion__chevron {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.booking-right .ds-accordion__chevron path {
+  stroke: #222222;
+}
+
+.booking-right .ds-accordion__content p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #717171;
+  margin: 12px 0 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* "Learn more..." link — 16px/400, underline, margin-top 24px */
+.booking-link {
+  font-size: 16px;
+  font-weight: 400;
+  color: #222222;
+  text-decoration: underline;
+  display: inline-block;
+  margin-top: 24px;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.booking-link:hover {
+  color: #000;
+}
+
+/* Single divider BELOW "Learn more..." link — padding-bottom 24px before border */
+.booking-divider {
+  border: none;
+  border-bottom: 1px solid #DDDDDD;
+  margin: 0 0 24px 0;
+  padding-bottom: 24px;
+}
+
+/* "Terms of Service" — blue, no underline */
+.booking-tos {
+  font-size: 13px;
+  font-weight: 500;
+  color: #0066CC;
+  text-decoration: none;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.booking-tos:hover {
+  text-decoration: underline;
+}
+
+/* ===== 3. INSPIRATION ===== */
+.booking-inspire {
+  padding: 48px 80px 32px;
+  background: #f7f7f7;
+}
+
+.booking-inspire__title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #222;
+  margin: 0 0 16px;
+  letter-spacing: -0.7px;
+}
+
+.booking-inspire__tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 32px;
+}
+
+.booking-inspire__tab {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 11px 16px;
+  border-radius: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6c6c6c;
+  white-space: nowrap;
+}
+
+.booking-inspire__tab--active {
+  color: #222;
+  border-bottom: 3px solid #222;
+  border-radius: 8px 8px 0 0;
+}
+
+.booking-inspire__tab:hover:not(.booking-inspire__tab--active) {
+  background: #ebebeb;
+}
+
+.booking-inspire__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px 8px;
+}
+
+.booking-dest {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+
+.booking-dest__city {
+  font-size: 14px;
+  font-weight: 500;
+  color: #222;
+  margin-bottom: 2px;
+}
+
+.booking-dest__type {
+  font-size: 14px;
+  color: #717171;
+}
+
+.booking-dest--more {
+  font-size: 14px;
+  font-weight: 500;
+  color: #222;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+}
+
+.booking-dest--more:hover {
+  text-decoration: underline;
+}
+
+/* ===== 4. FOOTER ===== */
+.booking-footer {
+  background: #f7f7f7;
+}
+
+.booking-footer__links {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 48px;
+  padding: 48px 80px 32px;
+}
+
+.booking-footer__col h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222;
+  margin: 0 0 16px;
+}
+
+.booking-footer__col a {
   display: block;
+  font-size: 14px;
+  color: #222;
+  text-decoration: none;
+  margin-bottom: 12px;
+}
+
+.booking-footer__col a:hover {
+  text-decoration: underline;
+}
+
+.booking-footer__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 80px 40px;
+  border-top: 1px solid #ddd;
+  font-size: 14px;
+  color: #222;
+}
+
+.booking-footer__bar-left {
+  color: #222;
+}
+
+.booking-footer__bar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.booking-footer__bar-right span {
+  cursor: pointer;
+}
+
+.booking-footer__social {
+  font-size: 16px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1100px) {
+  .booking-container {
+    padding: 48px 24px;
+  }
+
+  .booking-content {
+    flex-direction: column;
+  }
+
+  .booking-left {
+    width: 100%;
+    max-width: 477px;
+  }
+
+  .booking-right {
+    width: 100%;
+  }
+
+  .booking-inspire,
+  .booking-footer__links,
+  .booking-footer__bar {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .booking-inspire__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .booking-footer__links {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-inspire__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .booking-footer__bar {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
 }
