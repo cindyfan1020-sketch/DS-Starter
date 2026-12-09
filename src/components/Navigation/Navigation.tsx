@@ -43,20 +43,22 @@ export function MainNavigation({
         }}
       >
         {/* Zone 1: Logo */}
-        <img
-          src={airbnbLogo}
-          alt="Airbnb"
-          style={{
-            position: "absolute",
-            left: 79,
-            top: "50%",
-            transform: "translateY(-50%)",
-            width: 102,
-            height: 32,
-            objectFit: "contain",
-            flexShrink: 0,
-          }}
-        />
+        <a href="/" style={{ textDecoration: "none" }}>
+          <img
+            src={airbnbLogo}
+            alt="Airbnb"
+            style={{
+              position: "absolute",
+              left: 79,
+              top: "50%",
+              transform: "translateY(-50%)",
+              width: 102,
+              height: 32,
+              objectFit: "contain",
+              flexShrink: 0,
+            }}
+          />
+        </a>
 
         {/* Zone 2: Search pill (centered) */}
         <div
