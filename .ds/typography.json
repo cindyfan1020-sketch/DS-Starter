@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "$comment": "학생 승인 글자 계획의 선택. 원시값은 Figma 원본에서 재검증함. AI 직접 수정 금지.",
+  "typography_hash": "748b7785550a35a5e5481d5b59c8afae385c30f7938038afc8c95c4302ee6a0e",
+  "base_hash": "0bbe81e2de29142dbda4ea833da4fd3e452fc54203abd0f1c05b2b1e36273fac",
+  "plan_hash": "490df0585ded281efbfce7c8f760d14ffbbd21b0f3c5ff71876dd5bbf4683af1",
+  "revision": 3,
+  "source_url": "https://www.figma.com/design/fWnTnGkosG4zddkOdQ3KHM/Airbnb-UI-Kit--Community-?node-id=245-3517&m=dev",
+  "selections": [
+    {
+      "token": "--text-body-2",
+      "style": "Body Copy/14pt Regular",
+      "field": "size",
+      "raw": "14",
+      "confirmation": "-",
+      "reason": "Keep existing 14px — matches Figma 14pt"
+    },
+    {
+      "token": "--text-body-1",
+      "style": "Body Copy/16pt Regular",
+      "field": "size",
+      "raw": "16",
+      "confirmation": "-",
+      "reason": "Keep existing 16px — matches Figma 16pt"
+    },
+    {
+      "token": "--text-title",
+      "style": "Header/22pt Regular",
+      "field": "size",
+      "raw": "22",
+      "confirmation": "-",
+      "reason": "Update from 20px to 22px to match Figma Header/22pt"
+    }
+  ]
+}

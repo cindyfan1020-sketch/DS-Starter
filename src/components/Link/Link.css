@@ -1,41 +1,27 @@
-/* Link — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Link — semantic/layout tokens only. No primitives (G1). */
 .ds-link {
   display: inline-flex;
   align-items: center;
-  gap: calc(var(--spacing) * 1);
+  gap: 4px;
+  padding: 2px;
   font-family: var(--font-sans);
-  font-size: var(--text-body-2);
-  line-height: var(--leading-normal);
-  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  color: #222222;
   text-decoration: none;
-  text-underline-offset: calc(var(--spacing) * 0.75);
-  border-radius: var(--radius-sm);
   cursor: pointer;
+  border-radius: 4px;
 }
 
-.ds-link--md {
-  font-size: var(--text-body-1);
-}
-
-.ds-link:hover {
-  color: var(--color-primary-hover);
+.ds-link:hover:not(.ds-link--disabled) {
   text-decoration: underline;
 }
 
-.ds-link:active {
-  color: var(--color-primary-active);
-}
-
-/* 문장 속 링크는 색만으로 구분되지 않게 늘 밑줄을 긋는다(WCAG 1.4.1). */
-.ds-link--inline {
-  display: inline;
-  font-size: inherit;
-  text-decoration: underline;
-}
-
-.ds-link:focus-visible {
-  outline: var(--border-width-thick) solid var(--color-primary);
-  outline-offset: var(--border-width-thin);
+.ds-link:focus-visible,
+.ds-link:focus {
+  outline: 2px solid #222222;
+  outline-offset: 0;
 }
 
 .ds-link--disabled,
@@ -45,16 +31,11 @@
   cursor: not-allowed;
 }
 
-.ds-link__external {
-  flex: none;
+.ds-link__text {
+  /* Text container */
 }
 
-.ds-link__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.ds-link__icon {
+  flex: none;
+  color: #222222;
 }

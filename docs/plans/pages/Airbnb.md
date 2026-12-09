@@ -1,7 +1,7 @@
 ---
 kind: page
 site: Airbnb
-revision: 6
+revision: 9
 status: approved
 source_ref: Figma fWnTnGkosG4zddkOdQ3KHM Home 359:2717 Listing 360:3233 Booking 360:3458 (read-only; CK t86u placement pass)
 facts_complete: true
@@ -90,10 +90,10 @@ Revision 6 (CK t86u): placement/layout cleanup — remove completeness dumps (fo
       "tokensHash": "3faf7e7cc0191a1be9dc7449131755924a17c97917525f3e4289a79340295ab5"
     },
     "Button": {
-      "codeHash": "c08f05ffb88e39fd5c8a4dc662abe12a530c0549c793f12aa23e825629c0d26a",
-      "cssHash": "d0b00eb69004d8d44e1e4a9e4163b675aa6320c5791a55b4deb8b10556cdf233",
+      "codeHash": "b87be1a91dd4cddc59ae04d5e23d012ec80bbb802824272d72b0cca7698b3bd0",
+      "cssHash": "e2a8b077b8517ea9c439317c0604a65fa5254dc928c762fa19cb8260a7f915f7",
       "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de",
-      "tokensHash": "3faf7e7cc0191a1be9dc7449131755924a17c97917525f3e4289a79340295ab5"
+      "tokensHash": "3a31d8c7c0d84af11bb176e885f375c27dde1889be714128c8f59ed94b4bdada"
     },
     "IconButton": {
       "codeHash": "74a18609328cc083136d57b58a26fec89587b54e70de3fad5944bcb6487a9068",
@@ -149,7 +149,7 @@ Revision 6 (CK t86u): placement/layout cleanup — remove completeness dumps (fo
               "component": "Button",
               "props": {
                 "variant": "tertiary",
-                "size": "s"
+                "size": "small"
               },
               "children": [
                 "Language"
@@ -163,7 +163,7 @@ Revision 6 (CK t86u): placement/layout cleanup — remove completeness dumps (fo
               "component": "Button",
               "props": {
                 "variant": "tertiary",
-                "size": "s"
+                "size": "small"
               },
               "children": [
                 "Menu"
@@ -246,7 +246,7 @@ Revision 6 (CK t86u): placement/layout cleanup — remove completeness dumps (fo
               "component": "Button",
               "props": {
                 "variant": "primary",
-                "size": "m"
+                "size": "full"
               },
               "children": [
                 "Search"
@@ -2051,7 +2051,7 @@ Revision 6 (CK t86u): placement/layout cleanup — remove completeness dumps (fo
               "component": "Button",
               "props": {
                 "variant": "tertiary",
-                "size": "s"
+                "size": "small"
               },
               "children": [
                 "Show more"
@@ -2745,7 +2745,7 @@ Revision 6 (CK t86u): placement/layout cleanup — remove completeness dumps (fo
               "component": "Button",
               "props": {
                 "variant": "tertiary",
-                "size": "s"
+                "size": "small"
               },
               "children": [
                 "Language"
@@ -2759,7 +2759,7 @@ Revision 6 (CK t86u): placement/layout cleanup — remove completeness dumps (fo
               "component": "Button",
               "props": {
                 "variant": "tertiary",
-                "size": "s"
+                "size": "small"
               },
               "children": [
                 "Menu"
@@ -3131,7 +3131,7 @@ Revision 6 (CK t86u): placement/layout cleanup — remove completeness dumps (fo
                   "component": "Button",
                   "props": {
                     "variant": "tertiary",
-                    "size": "s"
+                    "size": "small"
                   },
                   "children": [
                     "Show more"
@@ -3405,7 +3405,7 @@ Revision 6 (CK t86u): placement/layout cleanup — remove completeness dumps (fo
                   "component": "Button",
                   "props": {
                     "variant": "primary",
-                    "size": "l"
+                    "size": "full"
                   },
                   "bindings": {
                     "onClick": {
@@ -4287,7 +4287,7 @@ Revision 6 (CK t86u): placement/layout cleanup — remove completeness dumps (fo
               "component": "Button",
               "props": {
                 "variant": "tertiary",
-                "size": "s"
+                "size": "small"
               },
               "children": [
                 "Show more"
@@ -4961,7 +4961,7 @@ Revision 6 (CK t86u): placement/layout cleanup — remove completeness dumps (fo
               "component": "Button",
               "props": {
                 "variant": "tertiary",
-                "size": "s"
+                "size": "small"
               },
               "children": [
                 "Language"
@@ -4975,7 +4975,7 @@ Revision 6 (CK t86u): placement/layout cleanup — remove completeness dumps (fo
               "component": "Button",
               "props": {
                 "variant": "tertiary",
-                "size": "s"
+                "size": "small"
               },
               "children": [
                 "Menu"
@@ -5968,7 +5968,7 @@ Revision 6 (CK t86u): placement/layout cleanup — remove completeness dumps (fo
               "component": "Button",
               "props": {
                 "variant": "tertiary",
-                "size": "s"
+                "size": "small"
               },
               "children": [
                 "Show more"

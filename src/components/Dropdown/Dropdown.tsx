@@ -28,6 +28,8 @@ export interface DropdownProps extends Omit<HTMLAttributes<HTMLDivElement>, "def
   defaultValue?: string;
   placeholder?: string;
   helperText?: string;
+  /** Optional icon shown before the placeholder text (e.g. calendar icon). */
+  icon?: ReactNode;
   /** Not named onSelect, because onSelect is already a native DOM event and can't be used. */
   onValueChange?: (value: string) => void;
   children?: ReactNode;
@@ -43,7 +45,7 @@ export interface DropdownProps extends Omit<HTMLAttributes<HTMLDivElement>, "def
  * If focus moved to each option, screen readers would announce it as if you had left the list.
  */
 export const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(function Dropdown(
-  { type = "default", size = "md", disabled = false, invalid = false, label, items = [], value, defaultValue, placeholder: placeholderProp, helperText, onValueChange, className, children, ...rest },
+  { type = "default", size = "md", disabled = false, invalid = false, label, items = [], value, defaultValue, placeholder: placeholderProp, helperText, icon, onValueChange, className, children, ...rest },
   ref,
 ) {
   const t = useText();
@@ -129,6 +131,7 @@ export const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(function Dropd
           onClick={() => setOpen((v) => !v)}
           onKeyDown={onKeyDown}
         >
+          {icon && <span className="ds-dropdown__icon">{icon}</span>}
           <span className={current ? "ds-dropdown__value" : "ds-dropdown__placeholder"}>
             {current?.label ?? placeholder}
           </span>

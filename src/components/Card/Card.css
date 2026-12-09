@@ -1,21 +1,527 @@
-/* Card — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
-/* 표면색(surface)이 배경색(bg)과 같을 수 있으므로 경계는 테두리·그림자로 만든다. */
+/* Card — semantic/layout tokens only. No primitives (G1). */
 .ds-card {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--spacing) * 2);
-  padding: calc(var(--spacing) * 4);
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-lg);
+  position: relative;
   font-family: var(--font-sans);
-  font-size: var(--text-body-2);
-  line-height: var(--leading-normal);
-  background: var(--color-surface-raised);
-  box-shadow: var(--shadow-sm);
   color: var(--color-text);
 }
 
+/* Default Card */
+.ds-card--default {
+  width: 303px;
+}
+
+.ds-card__image {
+  position: relative;
+  width: 100%;
+  height: 287px;
+  background-color: var(--color-neutral-06);
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--radius-lg);
+}
+
+.ds-card__heart {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ds-card__close-btn {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ds-card__badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--color-bg);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-12pt-semibold);
+  color: var(--color-text);
+}
+
+.ds-card__dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+}
+
+.ds-card__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.ds-card__dot--active {
+  background-color: var(--color-bg);
+}
+
+.ds-card__content {
+  margin-top: 12px;
+}
+
+.ds-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 4px;
+}
+
+.ds-card__info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 1;
+}
+
+.ds-card__title {
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.ds-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.ds-card__subtitle,
+.ds-card__dates {
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-neutral-08);
+  margin: 0;
+}
+
+.ds-card__footer {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.ds-card__price {
+  font-size: var(--text-body-2);
+}
+
+.ds-card__price-value {
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  color: var(--color-text);
+}
+
+.ds-card__price-unit {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
+}
+
+.ds-card__price-old {
+  text-decoration: line-through;
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-regular);
+}
+
+.ds-card__price-total {
+  color: var(--color-neutral-08);
+  font-weight: var(--font-weight-regular);
+}
+
+.ds-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
+}
+
+/* Sleep Card */
+.ds-card--sleep {
+  width: 319px;
+}
+
+.ds-card__image--sleep {
+  height: 212px;
+}
+
+.ds-card__content--sleep {
+  margin-top: 12px;
+}
+
+.ds-card__sleep-title {
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.ds-card__sleep-subtitle {
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-neutral-08);
+  margin: 0;
+}
+
+/* Reservation Card */
+.ds-card--reservation {
+  width: 373px;
+  background: var(--color-bg);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+}
+
+.ds-card__reservation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.ds-card__reservation-price {
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-card__reservation-price-old {
+  font-size: var(--text-type-header-22pt-semibold);
+  font-weight: var(--font-weight-type-header-22pt-semibold);
+  color: var(--color-neutral-05);
+  text-decoration: line-through;
+}
+
+.ds-card__reservation-price-new {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.ds-card__reservation-price-value {
+  font-size: var(--text-type-header-22pt-semibold);
+  font-weight: var(--font-weight-type-header-22pt-semibold);
+  color: var(--color-text);
+}
+
+.ds-card__reservation-price-unit {
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
+}
+
+.ds-card__reservation-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-body-2);
+}
+
+.ds-card__dot-separator {
+  color: var(--color-text);
+}
+
+.ds-card__reviews {
+  color: var(--color-neutral-08);
+}
+
+.ds-card__reservation-dates-wrapper {
+  border: 1px solid var(--color-neutral-05);
+  border-radius: var(--radius-lg);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.ds-card__reservation-dates {
+  display: flex;
+}
+
+.ds-card__reservation-date-box {
+  flex: 1;
+  padding: 12px;
+}
+
+.ds-card__reservation-date-box--divider {
+  border-left: 1px solid var(--color-neutral-05);
+}
+
+.ds-card__reservation-guests-box {
+  padding: 12px;
+  border-top: 1px solid var(--color-neutral-05);
+}
+
+.ds-card__reservation-label {
+  font-size: var(--text-type-mirco-text-10pt-semibold);
+  font-weight: var(--font-weight-type-mirco-text-10pt-semibold);
+  color: var(--color-text);
+  margin: 0 0 4px 0;
+}
+
+.ds-card__reservation-value {
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-neutral-08);
+  margin: 0;
+}
+
+.ds-card__reservation-guests {
+  margin-bottom: 16px;
+}
+
+.ds-card__reserve-btn {
+  width: 100%;
+  padding: 16px 24px;
+  background: var(--color-primary-hover);
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--color-on-primary);
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.ds-card__reserve-btn:hover:not(:disabled) {
+  background: var(--color-primary);
+}
+
+.ds-card__reserve-btn:active:not(:disabled) {
+  background: var(--color-primary-active);
+}
+
+.ds-card__reservation-note {
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-neutral-08);
+  margin: 0 0 16px 0;
+  text-align: center;
+}
+
+.ds-card__reservation-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ds-card__breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-body-1);
+}
+
+.ds-card__breakdown-label {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.ds-card__breakdown-value {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
+}
+
+.ds-card__breakdown-value--discount {
+  color: var(--color-success);
+}
+
+.ds-card__breakdown-row--total {
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+}
+
+.ds-card__breakdown-row--total .ds-card__breakdown-label {
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  text-decoration: none;
+}
+
+.ds-card__breakdown-row--total .ds-card__breakdown-value {
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+}
+
+.ds-card__reservation-divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 16px 0;
+}
+
+/* Reservation Confirmation Card */
+.ds-card--reservation-confirmation {
+  width: 477px;
+  background: var(--color-bg);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-lg);
+}
+
+.ds-card__confirmation-header {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ds-card__confirmation-image {
+  width: 124px;
+  height: 106px;
+  background-color: var(--color-neutral-06);
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--radius-lg);
+  flex-shrink: 0;
+}
+
+.ds-card__confirmation-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ds-card__confirmation-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: var(--text-body-1);
+}
+
+.ds-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ds-card__superhost {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
+  font-size: var(--text-body-1);
+}
+
+.ds-card__aircover {
+  display: flex;
+  align-items: center;
+  font-size: var(--text-body-1);
+  color: var(--color-text-secondary);
+  margin: 12px 0;
+  gap: 8px;
+}
+
+.ds-card__aircover-logo {
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: -2px;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1;
+}
+
+.ds-card__aircover-air {
+  color: var(--color-primary);
+  font-weight: 900;
+}
+
+.ds-card__aircover-cover {
+  color: var(--color-text);
+  font-weight: 900;
+}
+
+.ds-card__confirmation-label-text {
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+  margin: 0 0 2px 0;
+}
+
+.ds-card__confirmation-title {
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  color: var(--color-text);
+  margin: 0;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ds-card__price-details-title {
+  font-size: var(--text-type-header-22pt-semibold);
+  font-weight: var(--font-weight-type-header-22pt-semibold);
+  color: var(--color-text);
+  margin: 12px 0 10px 0;
+}
+
+.ds-card__confirmation-divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 12px 0;
+}
+
+.ds-card__confirmation-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Discount Card */
+.ds-card--discount {
+  width: 324px;
+}
+
+/* Map Card */
+.ds-card--map {
+  width: 327px;
+  background: var(--color-bg);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.ds-card__image--map {
+  height: 240px;
+  position: relative;
+}
+
+.ds-card__content--map {
+  padding: 12px 16px 16px;
+}
+
+.ds-card__map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.ds-card__map-footer {
+  display: flex;
+  align-items: baseline;
+  font-size: var(--text-body-2);
+}
+
+.ds-card__map-dates {
+  color: var(--color-neutral-08);
+  font-weight: var(--font-weight-regular);
+}
+
+/* Focus */
 .ds-card:focus-visible {
-  outline: var(--border-width-thick) solid var(--color-primary);
-  outline-offset: var(--border-width-thick);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }

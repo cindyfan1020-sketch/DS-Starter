@@ -1,0 +1,119 @@
+/* Chips — semantic/layout tokens only. No primitive colors (G1). */
+
+.ds-chips {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 1);
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  line-height: var(--leading-tight);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+/* ── Size ── */
+.ds-chips--sm {
+  min-height: calc(var(--spacing) * 8);
+  padding: 0 calc(var(--spacing) * 4);
+  font-size: var(--text-type-body-copy-12pt-regular);
+}
+
+.ds-chips--md {
+  min-height: calc(var(--spacing) * 10);
+  padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 5);
+}
+
+.ds-chips--lg {
+  min-height: calc(var(--spacing) * 12);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 6);
+  font-size: var(--text-body-1);
+}
+
+/* ── Chips variant (border-based, for pagination numbers) ── */
+.ds-chips--chips {
+  align-items: center;
+  background: var(--color-bg);
+  border: var(--border-width-thin) solid var(--color-border);
+  color: var(--color-text);
+  min-width: calc(var(--spacing) * 11);
+}
+
+.ds-chips--chips:hover:not(.ds-chips--selected):not(:disabled) {
+  border-color: var(--color-text);
+}
+
+.ds-chips--chips:focus-visible:not(:disabled) {
+  border-color: var(--color-text);
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.ds-chips--chips:active:not(.ds-chips--selected):not(:disabled) {
+  border-color: var(--color-text);
+}
+
+.ds-chips--chips.ds-chips--selected {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* ── Map Chips variant (shadow-based, for price labels) ── */
+.ds-chips--map {
+  align-items: flex-start;
+  background: var(--color-bg);
+  border: none;
+  border-radius: calc(var(--spacing) * 10.75);
+  color: var(--color-text);
+  min-width: calc(var(--spacing) * 11);
+  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2);
+  box-shadow: var(--shadow-md);
+}
+
+.ds-chips--map:hover:not(.ds-chips--selected):not(:disabled) {
+  box-shadow: var(--shadow-lg);
+}
+
+.ds-chips--map:focus-visible:not(:disabled) {
+  background: var(--color-neutral-02);
+  border: 1px solid var(--color-neutral-06);
+  outline: none;
+}
+
+.ds-chips--map:active:not(.ds-chips--selected):not(:disabled) {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.ds-chips--map.ds-chips--selected {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+  box-shadow: none;
+}
+
+/* ── Icon slot ── */
+.ds-chips__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Disabled ── */
+.ds-chips:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+  border-color: var(--color-border);
+  box-shadow: none;
+}
+
+.ds-chips--map:disabled {
+  background: var(--color-bg);
+}

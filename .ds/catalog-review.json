@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 1,
+  "components": {
+    "Button": {
+      "reviewVersion": 2,
+      "reviewer": "Cindy",
+      "source": {
+        "kind": "figma",
+        "ref": "https://www.figma.com/design/fWnTnGkosG4zddkOdQ3KHM/Airbnb-UI-Kit--Community-?node-id=232-1522&m=dev"
+      },
+      "scope": [
+        {
+          "props": {
+            "variant": "primary",
+            "size": "full",
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "secondary",
+            "size": "full",
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "tertiary",
+            "size": "full",
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "primary",
+            "size": "small",
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "primary",
+            "size": "full",
+            "disabled": true,
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "disabled"
+          ]
+        },
+        {
+          "props": {
+            "variant": "primary",
+            "size": "full",
+            "isLoading": true,
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "secondary",
+            "size": "small",
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "tertiary",
+            "size": "small",
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        }
+      ],
+      "evidenceId": "Storybook: Primary, Secondary, Tertiary, Small, Disabled, Loading, Matrix, Matrix, Matrix, Matrix, Matrix, Matrix; appearance:true, pointer:true, keyboard:true, disabled:true; ",
+      "reviewedAt": "2026-12-08T15:23:27.250Z",
+      "note": "",
+      "checklist": [
+        {
+          "id": "appearance",
+          "passed": true
+        },
+        {
+          "id": "pointer",
+          "passed": true
+        },
+        {
+          "id": "keyboard",
+          "passed": true
+        },
+        {
+          "id": "disabled",
+          "passed": true
+        }
+      ],
+      "examples": [
+        {
+          "story": "Primary",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {
+            "variant": "primary",
+            "size": "full",
+            "type": "button"
+          }
+        },
+        {
+          "story": "Secondary",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {
+            "variant": "secondary",
+            "size": "full",
+            "type": "button"
+          }
+        },
+        {
+          "story": "Tertiary",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {
+            "variant": "tertiary",
+            "size": "full",
+            "type": "button"
+          }
+        },
+        {
+          "story": "Small",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {
+            "variant": "primary",
+            "size": "small",
+            "type": "button"
+          }
+        },
+        {
+          "story": "Disabled",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {
+            "variant": "primary",
+            "size": "full",
+            "disabled": true,
+            "type": "button"
+          }
+        },
+        {
+          "story": "Loading",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {
+            "variant": "primary",
+            "size": "full",
+            "isLoading": true,
+            "type": "button"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {
+            "variant": "primary",
+            "size": "full",
+            "type": "button"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {
+            "variant": "primary",
+            "size": "small",
+            "type": "button"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {
+            "variant": "secondary",
+            "size": "full",
+            "type": "button"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {
+            "variant": "secondary",
+            "size": "small",
+            "type": "button"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {
+            "variant": "tertiary",
+            "size": "full",
+            "type": "button"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {
+            "variant": "tertiary",
+            "size": "small",
+            "type": "button"
+          }
+        }
+      ],
+      "behavior": {
+        "decision": "approved",
+        "codeHash": "b87be1a91dd4cddc59ae04d5e23d012ec80bbb802824272d72b0cca7698b3bd0",
+        "cssHash": "e2a8b077b8517ea9c439317c0604a65fa5254dc928c762fa19cb8260a7f915f7",
+        "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+      },
+      "visual": {
+        "decision": "approved",
+        "tokensHash": "3a31d8c7c0d84af11bb176e885f375c27dde1889be714128c8f59ed94b4bdada"
+      }
+    },
+    "Card": {
+      "reviewVersion": 2,
+      "reviewer": "Cindy",
+      "source": {
+        "kind": "figma",
+        "ref": "https://www.figma.com/design/fWnTnGkosG4zddkOdQ3KHM/Airbnb-UI-Kit--Community-?node-id=238-2378&m=dev"
+      },
+      "scope": [
+        {
+          "props": {
+            "variant": "default",
+            "favorite": false
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "sleep",
+            "favorite": false
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "reservation",
+            "favorite": false
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "reservation-confirmation",
+            "favorite": false
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "discount",
+            "favorite": false
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "map",
+            "favorite": false
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        }
+      ],
+      "evidenceId": "Storybook: DefaultCard, SleepCard, ReservationCard, ReservationConfirmationCard, DiscountCard, MapCard, Matrix, Matrix, Matrix, Matrix, Matrix, Matrix; appearance:true, pointer:true, keyboard:true; ",
+      "reviewedAt": "2026-12-09T13:57:44.313Z",
+      "note": "",
+      "checklist": [
+        {
+          "id": "appearance",
+          "passed": true
+        },
+        {
+          "id": "pointer",
+          "passed": true
+        },
+        {
+          "id": "keyboard",
+          "passed": true
+        }
+      ],
+      "examples": [
+        {
+          "story": "DefaultCard",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {
+            "variant": "default",
+            "favorite": false
+          }
+        },
+        {
+          "story": "SleepCard",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {
+            "variant": "sleep",
+            "favorite": false
+          }
+        },
+        {
+          "story": "ReservationCard",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {
+            "variant": "reservation",
+            "favorite": false
+          }
+        },
+        {
+          "story": "ReservationConfirmationCard",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {
+            "variant": "reservation-confirmation",
+            "favorite": false
+          }
+        },
+        {
+          "story": "DiscountCard",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {
+            "variant": "discount",
+            "favorite": false
+          }
+        },
+        {
+          "story": "MapCard",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {
+            "variant": "map",
+            "favorite": false
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {
+            "variant": "default",
+            "favorite": false
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {
+            "variant": "sleep",
+            "favorite": false
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {
+            "variant": "reservation",
+            "favorite": false
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {
+            "variant": "reservation-confirmation",
+            "favorite": false
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {
+            "variant": "discount",
+            "favorite": false
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {
+            "variant": "map",
+            "favorite": false
+          }
+        }
+      ],
+      "behavior": {
+        "decision": "approved",
+        "codeHash": "c074f25a0ba24428bbbcbed77ccee701c5831845468768c9e1b841f183045c36",
+        "cssHash": "013c1e7d6f077d22fee0643c6c0d02aa4f3926a6cb9e331d3c79bb54f60e731e",
+        "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+      },
+      "visual": {
+        "decision": "approved",
+        "tokensHash": "3a31d8c7c0d84af11bb176e885f375c27dde1889be714128c8f59ed94b4bdada"
+      }
+    }
+  }
+}

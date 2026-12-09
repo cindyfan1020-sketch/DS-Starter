@@ -1,58 +1,149 @@
-/* Button — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Button — semantic/layout tokens only. No primitives (G1). */
 .ds-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: calc(var(--spacing) * 2);
-  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  padding: 14px 16px;
   border: var(--border-width-thin) solid transparent;
   border-radius: var(--radius-md);
   font-family: var(--font-sans);
   font-size: var(--text-body-1);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--leading-normal);
-  background: var(--color-surface);
-  color: var(--color-text);
-  transition: background var(--duration-fast) var(--ease-standard);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+  white-space: nowrap;
+  position: relative;
 }
 
+/* Primary: brand color background */
 .ds-button--primary {
   background: var(--color-primary);
   color: var(--color-on-primary);
+  border-color: transparent;
 }
 
+.ds-button--primary:hover:not(:disabled):not(.ds-button--loading) {
+  background: var(--color-primary-hover);
+}
+
+.ds-button--primary:active:not(:disabled):not(.ds-button--loading) {
+  background: var(--color-primary-active);
+}
+
+/* Secondary: dark background */
 .ds-button--secondary {
-  background: var(--color-surface-raised);
-  color: var(--color-text);
-  border-color: var(--color-border);
+  background: var(--color-text);
+  color: var(--color-bg);
+  border-color: transparent;
 }
 
-.ds-button--outline {
-  background: transparent;
-  border-color: var(--color-border-strong);
-  color: var(--color-text);
+.ds-button--secondary:hover:not(:disabled):not(.ds-button--loading) {
+  background: var(--color-shade-02-5);
 }
 
+.ds-button--secondary:active:not(:disabled):not(.ds-button--loading) {
+  opacity: 0.85;
+}
+
+/* Tertiary: transparent with border */
 .ds-button--tertiary {
   background: transparent;
-  border-color: transparent;
   color: var(--color-text);
+  border-color: var(--color-text);
 }
 
-.ds-button--primary:hover:not(:disabled) { background: var(--color-primary-hover); }
-.ds-button--primary:active:not(:disabled) { background: var(--color-primary-active); }
+.ds-button--tertiary:hover:not(:disabled):not(.ds-button--loading) {
+  background: var(--color-surface);
+}
 
-.ds-button--l { min-height: calc(var(--spacing) * 10); }
-.ds-button--m { min-height: calc(var(--spacing) * 8); }
-.ds-button--s { min-height: calc(var(--spacing) * 7); }
+.ds-button--tertiary:active:not(:disabled):not(.ds-button--loading) {
+  background: var(--color-neutral-02);
+}
 
+/* Loading state */
+.ds-button--loading {
+  cursor: default;
+  pointer-events: none;
+}
+
+.ds-button--primary.ds-button--loading {
+  background: var(--color-neutral-04);
+}
+
+.ds-button--secondary.ds-button--loading {
+  background: var(--color-text);
+}
+
+.ds-button--tertiary.ds-button--loading {
+  background: var(--color-neutral-04);
+}
+
+.ds-button__loader {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+}
+
+.ds-button__dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  animation: ds-button-pulse 1.2s ease-in-out infinite;
+}
+
+.ds-button--primary.ds-button--loading .ds-button__dot,
+.ds-button--tertiary.ds-button--loading .ds-button__dot {
+  background: var(--color-neutral-02);
+}
+
+.ds-button__dot:nth-child(2) { animation-delay: 0.15s; }
+.ds-button__dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes ds-button-pulse {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+/* Sizes */
+.ds-button--full {
+  width: 100%;
+  min-height: 47px;
+}
+
+.ds-button--small {
+  min-height: 48px;
+  padding: 14px 16px;
+}
+
+/* Focus — dark outline ring matching Figma */
 .ds-button:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-text);
   outline-offset: 2px;
 }
 
+/* Disabled — light grey background, white text */
 .ds-button:disabled,
 .ds-button[aria-disabled="true"] {
-  color: var(--color-text-disabled);
+  background: var(--color-neutral-04);
+  color: var(--color-bg);
+  border-color: transparent;
   cursor: not-allowed;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-button {
+    transition: none;
+  }
+  .ds-button__dot {
+    animation: none;
+    opacity: 0.6;
+  }
 }
